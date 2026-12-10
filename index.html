@@ -444,6 +444,7 @@ html.js .rv.in{opacity:1;transform:none}
               <div><label for="f-bud" style="display:block;font-size:15px;color:var(--t2);margin-bottom:4px">預算範圍</label><input id="f-bud" name="budget" type="text"></div>
             </div>
             <div class="fld"><label for="f-note">補充說明</label><textarea id="f-note" name="note" placeholder="角色設定、想要的氣氛、不想要的元素…"></textarea></div>
+            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>網站<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
             <label class="agree"><input type="checkbox" name="agree" required><span>我已閱讀上方的流程與須知</span></label>
             <p id="formErr" role="alert" style="color:#E88A7E;font-size:15px;margin-bottom:16px" hidden></p>
             <button class="btn primary" type="submit">送出委託需求</button>
@@ -655,6 +656,7 @@ $$('#tones button').forEach(b=>b.addEventListener('click',()=>{
 })();
 
 /* 表單 */
+const ORDER_URL='https://script.google.com/macros/s/AKfycbwKJeF6h8KINfJvUNZFwDaRTe1PsIJR3LSTDaamRK7pyv8B8JFNfKwbVZyMoYXhsERMQQ/exec'; /* 收單後端網址（Apps Script 部署後的 /exec 網址），空的＝只存在本機瀏覽器 */
 const form=$('#orderForm');
 $$('input[name=type]',form).forEach(r=>r.addEventListener('change',()=>{$('#l2dExtra').hidden=form.type.value!=='Live2D'}));
 form.rating.addEventListener('change',()=>{$('#rateHint').hidden=form.rating.value.indexOf('R18G')!==0});
@@ -671,11 +673,25 @@ form.addEventListener('submit',e=>{
   const v=n=>(form[n]&&form[n].value||'').trim();
   const o=blank({name:v('name'),contactType:v('contactType'),contact:v('contact'),type:v('type'),use:v('use'),chars:v('chars'),tone:v('tone'),rating:v('rating'),refs:v('refs'),due:v('due'),budget:v('budget'),note:v('note')});
   if(o.type==='Live2D')o.l2d={size:v('l2dSize'),psd:v('l2dPsd'),expr:v('l2dExpr')};
-  state.seq=(state.seq||0)+1;o.id='OC-'+String(state.seq).padStart(4,'0');
-  state.orders.push(o);save();
-  $('#formBox').innerHTML='<div class="done"><h3>已送出</h3><p>你的編號是：</p><div class="code">'+esc(o.id)+'</div><p>之後詢問進度時請提供這個編號。看過需求後，會用你留的聯絡方式回覆。</p><div class="cta"><button class="btn ghost" id="again">再送一筆</button></div></div>';
-  $('#again').addEventListener('click',()=>location.reload());
-  $('#formBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  const done=id=>{
+    $('#formBox').innerHTML='<div class="done"><h3>已送出</h3><p>你的編號是：</p><div class="code">'+esc(id)+'</div><p>之後詢問進度時請提供這個編號。看過需求後，會用你留的聯絡方式回覆。</p><div class="cta"><button class="btn ghost" id="again">再送一筆</button></div></div>';
+    $('#again').addEventListener('click',()=>location.reload());
+    $('#formBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  };
+  if(!ORDER_URL){ /* 還沒接後端（本機預覽）：只存在這個瀏覽器 */
+    state.seq=(state.seq||0)+1;o.id='OC-'+String(state.seq).padStart(4,'0');
+    state.orders.push(o);save();done(o.id);return;
+  }
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;const old=btn.textContent;btn.textContent='送出中…';
+  const body={name:o.name,contactType:o.contactType,contact:o.contact,type:o.type,use:o.use,chars:o.chars,tone:o.tone,rating:o.rating,refs:o.refs,due:o.due,budget:o.budget,note:o.note,l2d:o.l2d,website:v('website'),agree:true};
+  fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    .then(r=>r.json()).then(r=>{
+      if(r&&r.ok){done(r.id);return}
+      throw new Error(r&&r.error||'x');
+    }).catch(()=>{
+      btn.disabled=false;btn.textContent=old;
+      err.textContent='送出失敗了，你填的內容還在。請再按一次；還是不行的話，請改用上方的 X 或 Pixiv 私訊我。';err.hidden=false;
+    });
 });
 
 /* ═════════ 管理頁 ═════════ */
