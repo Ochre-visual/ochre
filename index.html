@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="copyright" content="© Ochre. All rights reserved. No AI training, scraping or resale.">
 <title>Ochre — 插畫與 Live2D 委託</title>
 <style>
 :root{
@@ -235,6 +238,17 @@ html.js .rv.in{opacity:1;transform:none}
 .danger{color:var(--bad);height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 
 
+/* 頁尾聲明 */
+.copy{margin:8px 0 40px;font-size:13px;line-height:1.8;color:var(--t3);max-width:52em;text-wrap:pretty}
+/* 管理頁：檔期欄位 */
+.stat-edit{margin:0 0 40px;padding:24px 0 8px;border-top:1px solid var(--line)}
+.stat-edit h2{font-size:18px;font-weight:600;margin:0 0 16px}
+.st-presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.st-grid label{display:block;font-size:13px;color:var(--t3)}
+.st-grid input{display:block;width:100%;height:44px;margin-top:4px;font:inherit;font-size:16px;color:var(--t1);background:transparent;border:0;border-bottom:1px solid var(--line2);border-radius:0}
+.st-grid input:focus{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:899px){.st-grid{grid-template-columns:1fr;gap:16px}}
 /* 語言切換 */
 .lang{display:flex;align-items:center;gap:0}
 .lang button{min-width:44px;height:44px;padding:0 8px;font-size:14px;color:var(--t3);position:relative;transition:color .15s}
@@ -348,7 +362,7 @@ html.js .rv.in{opacity:1;transform:none}
             <div class="rings" aria-hidden="true"></div>
           </div>
           <p class="lead" data-i="lead"><span class="nw">日系暗黑風格的</span><span class="nw">原創插畫與</span> <span class="nw">Live2D 建模委託。</span><br><span class="nw">全程手繪，</span><span class="nw">不使用生成式 AI。</span></p>
-          <p class="status" data-i="status">目前檔期：<span class="tbd">待確認</span></p>
+          <p class="status" id="statusLine" hidden><span data-i="status_label">目前檔期：</span><span id="statusText"></span></p>
           <div class="cta">
             <button class="btn primary" data-go="order" data-i="cta_order">我要下單</button>
             <button class="btn ghost" data-go="works" data-i="cta_works">看作品</button>
@@ -402,15 +416,15 @@ html.js .rv.in{opacity:1;transform:none}
       <div class="steps rv">
         <div class="step"><b data-i="s1b">詢問與報價</b><p data-i="s1p">送出需求表單，確認內容與報價。</p></div>
         <div class="step"><b data-i="s2b">收訂金</b><p data-i="s2p">同意報價後先收訂金，才開始製作。訂金比例為報價的 50%。</p></div>
-        <div class="step"><b data-i="s3b">草稿</b><p data-i="s3p">確認構圖與姿勢，這個階段可以大幅修改。<span class="lim">修改上限 <b class="num" data-lim="草稿">2</b> 次 <span class="tbd">待確認</span></span></p></div>
-        <div class="step"><b data-i="s4b">線稿</b><p data-i="s4p">確認線條與細節，小幅修改。<span class="lim">修改上限 <b class="num" data-lim="線稿">1</b> 次 <span class="tbd">待確認</span></span></p></div>
-        <div class="step"><b data-i="s5b">上色與完稿</b><p data-i="s5p">只做微調，例如色調與小細節。<span class="lim">修改上限 <b class="num" data-lim="上色">1</b> 次 <span class="tbd">待確認</span></span></p></div>
-        <div class="step"><b data-i="s6b">收尾款與交付</b><p data-i="s6p">收齊尾款後，交付無浮水印的完稿檔。<span class="lim">交付後不再修改 <span class="tbd">待確認</span></span></p></div>
+        <div class="step"><b data-i="s3b">草稿</b><p data-i="s3p">確認構圖與姿勢，這個階段可以大幅修改。<span class="lim">修改上限 <b class="num" data-lim="草稿">2</b> 次</span></p></div>
+        <div class="step"><b data-i="s4b">線稿</b><p data-i="s4p">確認線條與細節，小幅修改。<span class="lim">修改上限 <b class="num" data-lim="線稿">1</b> 次</span></p></div>
+        <div class="step"><b data-i="s5b">上色與完稿</b><p data-i="s5p">只做微調，例如色調與小細節。<span class="lim">修改上限 <b class="num" data-lim="上色">1</b> 次</span></p></div>
+        <div class="step"><b data-i="s6b">收尾款與交付</b><p data-i="s6p">收齊尾款後，交付無浮水印的完稿檔。<span class="lim">交付後不再修改</span></p></div>
       </div>
       <div class="rules rv">
         <div>
-          <p data-i="rule1">修改次數上限：草稿 <b class="num" data-lim="草稿">2</b> 次、線稿 <b class="num" data-lim="線稿">1</b> 次、上色與完稿 <b class="num" data-lim="上色">1</b> 次。<span class="tbd">待確認</span></p>
-          <p data-i="rule2">超過次數的修改需加價，金額：<span class="tbd">待確認</span>。已確認的階段不退回重做，要再改一律算新的修改。<span class="tbd">待確認</span></p>
+          <p data-i="rule1">修改次數上限：草稿 <b class="num" data-lim="草稿">2</b> 次、線稿 <b class="num" data-lim="線稿">1</b> 次、上色與完稿 <b class="num" data-lim="上色">1</b> 次。</p>
+          <p data-i="rule2">超過次數的修改，每次加收 NT$300。已確認的階段不退回重做；要求重做視為新案，另外報價。</p>
           <p data-i="rule3">商用請在表單選擇用途，授權範圍會在報價時說明。</p>
         </div>
         <div>
@@ -475,7 +489,7 @@ html.js .rv.in{opacity:1;transform:none}
             <li data-i="after_2">確認可以接，會提供報價與預計檔期。</li>
             <li data-i="after_3">你同意報價並付訂金，才開始製作。</li>
           </ol>
-          <p class="note" style="font-size:14px" data-i="reply">回覆時間：<span class="tbd">待確認</span></p>
+          <p class="note" style="font-size:14px" data-i="reply">回覆時間：3 個工作天內</p>
         </aside>
       </div>
     </section>
@@ -489,6 +503,7 @@ html.js .rv.in{opacity:1;transform:none}
         <a href="https://ochrevisual.gumroad.com/l/abyssal-core" target="_blank" rel="noopener" aria-label="Gumroad 數位包（新分頁）" title="數位包 Gumroad"><svg class="ico" aria-hidden="true"><use href="#i-gumroad"/></svg></a>
       </div>
      </div>
+     <p class="copy" data-i="copy">© Ochre。作品版權所有，禁止用於 AI 訓練、資料爬取與轉售。</p>
     </footer>
   </main>
 </div>
@@ -529,7 +544,7 @@ en:{
  navlabel:`Page navigation`,extlinks:`External links`,spot_aria:`Abyssal Core full artwork: a long-haired, red-eyed character. Moving the cursor over it lights up that part.`,
  n_works:`Works`,n_price:`Pricing`,n_flow:`Process`,n_order:`Order`,
  lead:`<span class="nw">Original illustration</span> <span class="nw">and Live2D commissions</span> <span class="nw">in a dark,</span> <span class="nw">Japanese-inspired style.</span><br><span class="nw">Fully hand-drawn,</span> <span class="nw">no generative AI.</span>`,
- status:`Current availability: <span class="tbd">(to be confirmed)</span>`,cta_order:`Order now`,cta_works:`View works`,tone_label:`Color tone`,
+ status_label:`Current availability: `,cta_order:`Order now`,cta_works:`View works`,tone_label:`Color tone`,
  works_p:`Details from "Abyssal Core". More work on Pixiv and X.`,
  alt_face:`Close-up of the face, with red eyes and facial markings`,alt_leg:`Organic texture and detail on the leg`,alt_refl:`Water surface with red threads`,
  cap_face:`Face`,cap_tex:`Texture`,cap_theme:`Theme`,
@@ -544,12 +559,12 @@ en:{
  flow_p:`Major changes are only possible in the early stages; later stages allow minor tweaks only. So please make your ideas clear at the draft stage.`,
  s1b:`Inquiry &amp; quote`,s1p:`Send the request form; I'll confirm the details and the quote with you.`,
  s2b:`Deposit`,s2p:`After you accept the quote, a deposit is paid before work begins. The deposit is 50% of the quote.`,
- s3b:`Draft`,s3p:`Confirm composition and pose. Major changes are possible at this stage. <span class="lim">Revision limit: <b class="num" data-lim="草稿">2</b> <span class="tbd">(to be confirmed)</span></span>`,
- s4b:`Line art`,s4p:`Confirm line work and details. Only small changes. <span class="lim">Revision limit: <b class="num" data-lim="線稿">1</b> <span class="tbd">(to be confirmed)</span></span>`,
- s5b:`Coloring &amp; finish`,s5p:`Fine-tuning only, such as color tone and small details. <span class="lim">Revision limit: <b class="num" data-lim="上色">1</b> <span class="tbd">(to be confirmed)</span></span>`,
- s6b:`Final payment &amp; delivery`,s6p:`Once the balance is paid, the final file is delivered without a watermark. <span class="lim">No revisions after delivery <span class="tbd">(to be confirmed)</span></span>`,
- rule1:`Revision limits: draft <b class="num" data-lim="草稿">2</b>, line art <b class="num" data-lim="線稿">1</b>, coloring and finish <b class="num" data-lim="上色">1</b>. <span class="tbd">(to be confirmed)</span>`,
- rule2:`Revisions beyond the limit cost extra; amount: <span class="tbd">(to be confirmed)</span>. Approved stages are not redone, and any further change counts as a new revision. <span class="tbd">(to be confirmed)</span>`,
+ s3b:`Draft`,s3p:`Confirm composition and pose. Major changes are possible at this stage. <span class="lim">Revision limit: <b class="num" data-lim="草稿">2</b></span>`,
+ s4b:`Line art`,s4p:`Confirm line work and details. Only small changes. <span class="lim">Revision limit: <b class="num" data-lim="線稿">1</b></span>`,
+ s5b:`Coloring &amp; finish`,s5p:`Fine-tuning only, such as color tone and small details. <span class="lim">Revision limit: <b class="num" data-lim="上色">1</b></span>`,
+ s6b:`Final payment &amp; delivery`,s6p:`Once the balance is paid, the final file is delivered without a watermark. <span class="lim">No revisions after delivery</span>`,
+ rule1:`Revision limits: draft <b class="num" data-lim="草稿">2</b>, line art <b class="num" data-lim="線稿">1</b>, coloring and finish <b class="num" data-lim="上色">1</b>.`,
+ rule2:`Each revision beyond the limit costs an extra NT$300. Approved stages are not redone; a request to redo one is treated as a new commission and quoted separately.`,
  rule3:`For commercial use, select it in the form; the license scope will be explained in the quote.`,
  rule4:`My work may not be used for AI training, scraped, or resold.`,
  rule5:`I only take 2D illustration and Live2D commissions, not 3D.`,
@@ -568,7 +583,8 @@ en:{
  agree:`I have read the process and notes above`,submit:`Send request`,
  after_h:`After you send`,after_1:`After reviewing your request, I'll reply using the contact details you left.`,
  after_2:`If I can take it, I'll send a quote and an estimated schedule.`,after_3:`Work begins once you accept the quote and pay the deposit.`,
- reply:`Reply time: <span class="tbd">(to be confirmed)</span>`,
+ reply:`Reply time: within 3 business days`,
+ copy:`© Ochre. All rights reserved. Use of the artwork on this site for AI training, data scraping or resale is prohibited.`,
  tone_aria:`Tone: `,from:`from `,approx:`≈ `,
  miss:`Some fields are missing: `,sep:`, `,m_name:`Name`,m_contact:`Account or email`,m_type:`Commission type`,m_use:`Usage`,m_agree:`tick that you have read the notes`,
  sending:`Sending…`,fail:`Sending failed, but what you filled in is still here. Please try again; if it still fails, message me on X or Pixiv above.`,
@@ -581,7 +597,7 @@ ja:{
  navlabel:`ページナビゲーション`,extlinks:`外部リンク`,spot_aria:`「Abyssal Core」の全体図：長髪で赤い目のキャラクター。カーソルを重ねると、その部分が明るくなります。`,
  n_works:`作品`,n_price:`料金`,n_flow:`流れ`,n_order:`ご依頼`,
  lead:`<span class="nw">ダークな世界観の</span><span class="nw">オリジナルイラストと</span> <span class="nw">Live2Dモデリングの</span><span class="nw">ご依頼を承ります。</span><br><span class="nw">すべて手描きで、</span><span class="nw">生成AIは使用しません。</span>`,
- status:`現在の受付状況：<span class="tbd">（確認中）</span>`,cta_order:`ご依頼はこちら`,cta_works:`作品を見る`,tone_label:`カラートーン`,
+ status_label:`現在の受付状況：`,cta_order:`ご依頼はこちら`,cta_works:`作品を見る`,tone_label:`カラートーン`,
  works_p:`「Abyssal Core」の一部です。<span class="nw">そのほかの作品は</span><span class="nw">PixivとXにあります。</span>`,
  alt_face:`顔のアップ。赤い目と顔の模様`,alt_leg:`脚の有機的な質感とディテール`,alt_refl:`水面と赤い糸`,
  cap_face:`顔`,cap_tex:`質感`,cap_theme:`テーマ`,
@@ -596,12 +612,12 @@ ja:{
  flow_p:`<span class="nw">早い段階ほど大きな修正ができ、</span><span class="nw">後になるほど微調整のみとなります。</span><span class="nw">そのため、ラフの段階で</span><span class="nw">イメージをしっかりお伝えください。</span>`,
  s1b:`ご相談・お見積もり`,s1p:`ご依頼フォームをご送信いただいた後、内容を確認のうえお見積もりをご案内します。`,
  s2b:`着手金`,s2p:`お見積もりに同意いただいた後、着手金をお支払いいただいてから制作を始めます。着手金はお見積もり額の 50% です。`,
- s3b:`ラフ`,s3p:`構図とポーズを確認します。この段階では大きな修正が可能です。<span class="lim">修正回数の上限：<b class="num" data-lim="草稿">2</b> 回 <span class="tbd">（確認中）</span></span>`,
- s4b:`線画`,s4p:`線と細部を確認します。小さな修正のみ可能です。<span class="lim">修正回数の上限：<b class="num" data-lim="線稿">1</b> 回 <span class="tbd">（確認中）</span></span>`,
- s5b:`着彩・仕上げ`,s5p:`色味や細部などの微調整のみです。<span class="lim">修正回数の上限：<b class="num" data-lim="上色">1</b> 回 <span class="tbd">（確認中）</span></span>`,
- s6b:`残金のお支払い・納品`,s6p:`残金のお支払い確認後、透かしなしの完成データをお渡しします。<span class="lim">納品後の修正は不可 <span class="tbd">（確認中）</span></span>`,
- rule1:`修正回数の上限：ラフ <b class="num" data-lim="草稿">2</b> 回、線画 <b class="num" data-lim="線稿">1</b> 回、着彩・仕上げ <b class="num" data-lim="上色">1</b> 回。<span class="tbd">（確認中）</span>`,
- rule2:`上限を超える修正には追加料金が発生いたします。金額：<span class="tbd">（確認中）</span>。確認済みの工程には戻らず、以降の修正はすべて新たな修正として扱います。<span class="tbd">（確認中）</span>`,
+ s3b:`ラフ`,s3p:`構図とポーズを確認します。この段階では大きな修正が可能です。<span class="lim">修正回数の上限：<b class="num" data-lim="草稿">2</b> 回</span>`,
+ s4b:`線画`,s4p:`線と細部を確認します。小さな修正のみ可能です。<span class="lim">修正回数の上限：<b class="num" data-lim="線稿">1</b> 回</span>`,
+ s5b:`着彩・仕上げ`,s5p:`色味や細部などの微調整のみです。<span class="lim">修正回数の上限：<b class="num" data-lim="上色">1</b> 回</span>`,
+ s6b:`残金のお支払い・納品`,s6p:`残金のお支払い確認後、透かしなしの完成データをお渡しします。<span class="lim">納品後の修正は不可</span>`,
+ rule1:`修正回数の上限：ラフ <b class="num" data-lim="草稿">2</b> 回、線画 <b class="num" data-lim="線稿">1</b> 回、着彩・仕上げ <b class="num" data-lim="上色">1</b> 回。`,
+ rule2:`上限を超える修正は、1回につきNT$300の追加料金となります。確認済みの工程には戻りません。やり直しのご希望は新規のご依頼として、別途お見積もりいたします。`,
  rule3:`商用の場合はフォームで用途をお選びください。ライセンスの範囲はお見積もり時にご説明します。`,
  rule4:`作品をAIの学習、スクレイピング、転売に使用することは禁止です。`,
  rule5:`2DイラストとLive2Dのみ承っております。3Dは承っておりません。`,
@@ -620,7 +636,8 @@ ja:{
  agree:`上記の流れと注意事項を読みました`,submit:`依頼を送信`,
  after_h:`送信後の流れ`,after_1:`ご依頼内容を確認後、いただいた連絡先にお返事します。`,
  after_2:`お受けできる場合は、お見積もりと予定スケジュールをご連絡します。`,after_3:`お見積もりに同意し着手金をお支払いいただいてから、制作を始めます。`,
- reply:`お返事までの目安：<span class="tbd">（確認中）</span>`,
+ reply:`お返事までの目安：3営業日以内`,
+ copy:`© Ochre. 無断転載・転用を禁じます。本サイトの作品をAIの学習、データ収集（スクレイピング）、転売に使用することを禁止します。`,
  tone_aria:`トーン：`,from:``,approx:`約 `,
  miss:`未入力の項目があります：`,sep:`、`,m_name:`お名前`,m_contact:`アカウントまたはメール`,m_type:`ご依頼の種類`,m_use:`用途`,m_agree:`注意事項を読んだことのチェック`,
  sending:`送信中…`,fail:`送信に失敗しました。入力内容は残っています。もう一度お試しください。それでも送信できない場合は、上の X または Pixiv からご連絡ください。`,
@@ -647,6 +664,7 @@ function pickLang(){
   return n.indexOf('ja')===0?'ja':n.indexOf('zh')===0?'zh':'en';
 }
 let LANG=pickLang();
+let ST=null;
 const t=k=>(T[LANG]&&T[LANG][k]!=null?T[LANG][k]:(T.zh[k]!=null?T.zh[k]:''));
 function applyLang(l){
   LANG=l;try{localStorage.setItem('ochre_lang',l)}catch(e){}
@@ -680,6 +698,12 @@ function applyLang(l){
   $$('a[href*="gumroad.com"]').forEach(a=>{a.setAttribute('aria-label',l==='zh'?'Gumroad 數位包（新分頁）':T[l].lk_gum);a.title=l==='zh'?'數位包 Gumroad':T[l].tt_gum});
   $$('#tones button').forEach(b=>b.setAttribute('aria-label',t('tone_aria')+b.dataset.n));
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false'));
+  renderStatus();
+}
+function renderStatus(){
+  const el=$('#statusLine');if(!el)return;
+  const s=ST&&(ST[LANG]||ST.zh);
+  $('#statusText').textContent=s||'';el.hidden=!s;
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
 
@@ -809,6 +833,7 @@ form.addEventListener('submit',e=>{
 });
 
 applyLang(LANG);
+fetch(ORDER_URL+'?action=status').then(r=>r.json()).then(r=>{if(r&&r.ok){ST=r.status;renderStatus()}}).catch(()=>{});
 
 })();
 
