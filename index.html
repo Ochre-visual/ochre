@@ -476,41 +476,6 @@ html.js .rv.in{opacity:1;transform:none}
   </main>
 </div>
 
-<!-- ═════════ 管理頁 ═════════ -->
-<div id="admin" class="adm" hidden>
-  <div class="wrap">
-    <div class="atop">
-      <span class="t">OCHRE · 委託管理</span>
-      <div class="r">
-        <a class="abtn" href="#/">回客人頁</a>
-        <button class="abtn p" id="addOrder">新增委託</button>
-      </div>
-    </div>
-    <div class="demo" id="demoBar" hidden>
-      <span>目前有「範例」資料，是示意用的，不是真的委託與金額。</span>
-      <button id="clearDemo">清除範例資料</button>
-    </div>
-    <section class="ahero">
-      <div>
-        <p class="lab">本月已收</p>
-        <div class="big"><span class="cur">NT$</span><span class="v num" id="bigNum">0</span></div>
-        <p class="big-sub" id="bigSub"></p>
-      </div>
-      <dl class="stats">
-        <div><dt>待收款</dt><dd class="num" id="stOwed">—</dd></div>
-        <div><dt>製作中</dt><dd class="num" id="stIng">0<small>件</small></dd></div>
-        <div id="stSoonRow"><dt>3 天內到期或已逾期</dt><dd class="num" id="stSoon">0<small>件</small></dd></div>
-      </dl>
-    </section>
-    <div class="bhead"><h2>委託</h2><span class="aside-note" style="padding:0" id="hint"></span></div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="委託階段"></div>
-    <div class="board" id="board"></div>
-    <p class="aside-note">雛形：資料只存在這個瀏覽器裡。正式版會接 Google 試算表，並只讓本人的 Google 帳號進來。</p>
-  </div>
-
-  <div class="veil" id="veil"></div>
-  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dName" tabindex="-1"></aside>
-</div>
 
 <script>
 (()=>{
@@ -538,31 +503,7 @@ const money=n=>'NT$'+Math.round(n).toLocaleString('en-US');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=iso=>iso?iso.slice(5).replace('-','/'):'';
 
-/* ── 資料 ── */
-function blank(o){return Object.assign({id:'',name:'',contactType:'',contact:'',type:'半身',use:'個人收藏',chars:'1',tone:'',rating:'一般',refs:'',due:'',budget:'',note:'',l2d:null,stage:'詢問中',quote:0,payments:[],rev:Object.assign({},LIMITS),memo:'',created:todayISO(),demo:false},o)}
-function seed(){return [
- blank({id:'OC-D01',demo:true,name:'示例・阿青',contactType:'Instagram',contact:'@example_a',type:'半身',stage:'製作中',quote:1800,payments:[{amt:900,date:todayISO()}],rev:{草稿:1,線稿:1,上色:1},due:addDays(9),note:'示意資料'}),
- blank({id:'OC-D02',demo:true,name:'示例・小夜',contactType:'Discord',contact:'example#0001',type:'頭像',stage:'詢問中',due:addDays(20),note:'示意資料'}),
- blank({id:'OC-D03',demo:true,name:'示例・Rin',contactType:'X',contact:'@example_rin',type:'Live2D',use:'商用',stage:'待收尾款',quote:12000,payments:[{amt:6000,date:addDays(-40)}],rev:{草稿:2,線稿:1,上色:0},due:addDays(2),l2d:{size:'半身',psd:'有',expr:'4 個表情'},note:'示意資料'}),
- blank({id:'OC-D04',demo:true,name:'示例・K',contactType:'Email',contact:'k@example.com',type:'全身',stage:'完成',quote:3000,payments:[{amt:1500,date:addDays(-35)},{amt:1500,date:addDays(-2)}],rev:{草稿:0,線稿:0,上色:0},due:addDays(-3),note:'示意資料'}),
- blank({id:'OC-D05',demo:true,name:'示例・Mio',contactType:'Instagram',contact:'@example_mio',type:'頭像',stage:'待收訂金',quote:900,due:addDays(14),note:'示意資料'})
-]}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.orders)return d}catch(e){}
-  const d={seq:0,orders:seed()};try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}return d}
-const state=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-const paidOf=o=>o.payments.reduce((a,p)=>a+p.amt,0);
 
-/* ── 路由 ── */
-function route(){
-  const adm=location.hash.indexOf('#/admin')===0;
-  document.body.dataset.view=adm?'admin':'site';
-  $('#site').hidden=adm;$('#admin').hidden=!adm;
-  document.title=adm?'委託管理 — Ochre':'Ochre — 插畫與 Live2D 委託';
-  window.scrollTo({top:0,behavior:'instant'});
-  if(adm){renderAdmin(true)}
-}
-addEventListener('hashchange',route);
 
 /* ═════════ 客人頁 ═════════ */
 const go=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
@@ -671,17 +612,13 @@ form.addEventListener('submit',e=>{
   if(!form.agree.checked)miss.push('勾選已閱讀須知');
   if(miss.length){err.textContent='還有欄位沒填：'+miss.join('、');err.hidden=false;return}
   const v=n=>(form[n]&&form[n].value||'').trim();
-  const o=blank({name:v('name'),contactType:v('contactType'),contact:v('contact'),type:v('type'),use:v('use'),chars:v('chars'),tone:v('tone'),rating:v('rating'),refs:v('refs'),due:v('due'),budget:v('budget'),note:v('note')});
+  const o={name:v('name'),contactType:v('contactType'),contact:v('contact'),type:v('type'),use:v('use'),chars:v('chars'),tone:v('tone'),rating:v('rating'),refs:v('refs'),due:v('due'),budget:v('budget'),note:v('note'),l2d:null};
   if(o.type==='Live2D')o.l2d={size:v('l2dSize'),psd:v('l2dPsd'),expr:v('l2dExpr')};
   const done=id=>{
     $('#formBox').innerHTML='<div class="done"><h3>已送出</h3><p>你的編號是：</p><div class="code">'+esc(id)+'</div><p>之後詢問進度時請提供這個編號。看過需求後，會用你留的聯絡方式回覆。</p><div class="cta"><button class="btn ghost" id="again">再送一筆</button></div></div>';
     $('#again').addEventListener('click',()=>location.reload());
     $('#formBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
   };
-  if(!ORDER_URL){ /* 還沒接後端（本機預覽）：只存在這個瀏覽器 */
-    state.seq=(state.seq||0)+1;o.id='OC-'+String(state.seq).padStart(4,'0');
-    state.orders.push(o);save();done(o.id);return;
-  }
   const btn=form.querySelector('button[type=submit]');btn.disabled=true;const old=btn.textContent;btn.textContent='送出中…';
   const body={name:o.name,contactType:o.contactType,contact:o.contact,type:o.type,use:o.use,chars:o.chars,tone:o.tone,rating:o.rating,refs:o.refs,due:o.due,budget:o.budget,note:o.note,l2d:o.l2d,website:v('website'),agree:true};
   fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
@@ -694,111 +631,8 @@ form.addEventListener('submit',e=>{
     });
 });
 
-/* ═════════ 管理頁 ═════════ */
-let tab='詢問中',openId=null,lastFocus=null;
-const byDue=(a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:0;
-function stats(){
-  const mk=todayISO().slice(0,7);let month=0,cnt=0;
-  state.orders.forEach(o=>o.payments.forEach(p=>{if(p.date.slice(0,7)===mk){month+=p.amt;cnt++}}));
-  const act=state.orders.filter(o=>o.stage!=='完成');
-  const owed=act.reduce((a,o)=>a+Math.max(0,(o.quote||0)-paidOf(o)),0);
-  const soon=act.filter(o=>{const d=daysTo(o.due);return d!==null&&d<=3}).length;
-  return{month,cnt,owed,ing:act.filter(o=>o.stage==='製作中').length,soon};
-}
-let shown=0;
-function animateNum(to,first){
-  const el=$('#bigNum');
-  if(!first||reduce){el.textContent=Math.round(to).toLocaleString('en-US');shown=to;return}
-  const t0=performance.now(),D=900;
-  (function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(f);else shown=to})(t0);
-}
-function renderStats(first){
-  const s=stats();
-  animateNum(s.month,first);
-  $('#bigSub').textContent=s.cnt?('共 '+s.cnt+' 筆收款'):'本月還沒有收款紀錄';
-  $('#stOwed').textContent=money(s.owed);
-  $('#stIng').innerHTML=s.ing+'<small>件</small>';
-  $('#stSoon').innerHTML=s.soon+'<small>件</small>';
-  $('#stSoonRow').className=s.soon?'warn':'';
-  $('#demoBar').hidden=!state.orders.some(o=>o.demo);
-}
-function card(o){
-  const d=daysTo(o.due);let dueTxt='';
-  if(o.due){dueTxt='截止 '+md(o.due)+(o.stage==='完成'?'':(d<0?'（已逾期 '+(-d)+' 天）':d===0?'（今天）':'（剩 '+d+' 天）'))}
-  const soon=o.stage!=='完成'&&d!==null&&d<=3;
-  const rv=o.rev?(o.rev.草稿+o.rev.線稿+o.rev.上色):0;
-  return '<button class="card" data-id="'+esc(o.id)+'"><span class="c-top"><b>'+esc(o.name||'（未命名）')+'</b><span class="amt">'+(o.quote?money(o.quote):'未報價')+'</span></span>'
-   +'<span class="c-mid">'+esc(o.type)+' · '+esc(o.use)+'</span>'
-   +'<span class="c-bot">'+(dueTxt?'<span>'+dueTxt+'</span>':'')
-   +(soon?'<span class="tag bad">即將到期</span>':'')
-   +(o.rating&&o.rating!=='一般'?'<span class="tag'+(o.rating.indexOf('R18G')===0?' bad':'')+'">'+esc(o.rating)+'</span>':'')
-   +(o.stage==='製作中'||o.stage==='待收尾款'?'<span class="tag">修改剩 草'+o.rev.草稿+'・線'+o.rev.線稿+'・色'+o.rev.上色+'</span>':'')
-   +(o.demo?'<span class="tag demo">範例</span>':'')+'</span></button>';
-}
-function renderBoard(){
-  $('#tabs').innerHTML=STAGES.map(s=>{const n=state.orders.filter(o=>o.stage===s).length;return '<button role="tab" aria-selected="'+(s===tab)+'" data-s="'+s+'">'+s+'<i>'+n+'</i></button>'}).join('');
-  $('#board').innerHTML=STAGES.map(s=>{
-    const l=state.orders.filter(o=>o.stage===s).sort(byDue);
-    return '<section class="col"'+(s===tab?' data-on':'')+'><h3>'+s+'<span class="n">'+l.length+'</span></h3>'+(l.map(card).join('')||'<p class="empty">目前沒有</p>')+'</section>';
-  }).join('');
-}
-function renderAdmin(first){renderStats(first);renderBoard()}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.s;renderBoard()});
-$('#board').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){lastFocus=c;openDrawer(c.dataset.id)}});
-$('#clearDemo').addEventListener('click',()=>{if(confirm('清除範例資料？只會移除標示「範例」的資料，你自己的委託不會動。')){state.orders=state.orders.filter(o=>!o.demo);save();renderAdmin()}});
-$('#addOrder').addEventListener('click',e=>{lastFocus=e.currentTarget;state.seq=(state.seq||0)+1;const o=blank({id:'OC-'+String(state.seq).padStart(4,'0'),name:'新委託'});state.orders.push(o);save();tab='詢問中';renderAdmin();openDrawer(o.id)});
-
-/* 抽屜 */
-const dr=$('#drawer'),veil=$('#veil');
-const getO=()=>state.orders.find(o=>o.id===openId);
-function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
-function openDrawer(id){
-  openId=id;const o=getO();if(!o)return;
-  const kv=[['聯絡',(o.contactType?o.contactType+'：':'')+o.contact],['分級',o.rating],['用途',o.use],['角色數',o.chars],['風格',o.tone],['預算',o.budget],['參考圖',o.refs],['補充',o.note]];
-  if(o.l2d)kv.push(['Live2D',[o.l2d.size,o.l2d.psd&&'分層檔：'+o.l2d.psd,o.l2d.expr].filter(Boolean).join('；')]);
-  dr.innerHTML='<div class="d-in">'
-   +'<div class="d-head"><div><div class="id">'+esc(o.id)+(o.demo?'（範例）':'')+' · 建立於 '+esc(o.created)+'</div><input class="d-name" id="dName" data-f="name" type="text" value="'+esc(o.name)+'" aria-label="稱呼"></div><button class="d-close" id="dClose">關閉</button></div>'
-   +'<div class="d-sec"><h4>階段</h4><div class="seg" id="dSeg">'+STAGES.map(s=>'<button data-st="'+s+'" aria-pressed="'+(o.stage===s)+'">'+s+'</button>').join('')+'</div></div>'
-   +'<div class="d-sec"><h4>需求</h4><dl class="kv">'+kv.filter(x=>x[1]).map(x=>'<dt>'+x[0]+'</dt><dd>'+linkify(x[1])+'</dd>').join('')+'</dl></div>'
-   +'<div class="d-sec"><h4>報價與收款</h4><div class="f2"><div><label for="dQ">報價（NT$）</label><input id="dQ" data-f="quote" type="number" min="0" step="100" value="'+(o.quote||'')+'"></div><div><label for="dDue">截止日</label><input id="dDue" data-f="due" type="date" value="'+esc(o.due)+'"></div></div>'
-   +'<p class="plist" id="dPaid"></p><div class="pay"><div style="flex:1"><label for="dPay" style="font-size:13px;color:var(--t3);display:block">記一筆收款（NT$）</label><input id="dPay" type="number" min="0" step="100"></div><button class="abtn p" id="dPayBtn">記下</button></div><div class="plist" id="dPlist"></div></div>'
-   +'<div class="d-sec"><h4>修改次數：剩餘／上限（<span style="border-bottom:1px dotted currentColor">上限待確認</span>）</h4><div class="rev" id="dRev">'+['草稿','線稿','上色'].map(k=>'<div><span>'+k+'</span><span class="step-btn"><button data-rv="'+k+'" data-d="-1" aria-label="'+k+'減一次">−</button><output id="rv-'+k+'">'+o.rev[k]+'</output><button data-rv="'+k+'" data-d="1" aria-label="'+k+'加一次">＋</button><span class="lim-s">／上限 '+LIMITS[k]+'</span></span></div>').join('')+'</div></div>'
-   +'<div class="d-sec"><h4>備註</h4><textarea data-f="memo" aria-label="備註">'+esc(o.memo)+'</textarea></div>'
-   +'<div class="d-sec" style="display:flex;justify-content:space-between;align-items:center"><span class="saved" id="dSaved" aria-live="polite"></span><button class="danger" id="dDel">刪除這筆</button></div></div>';
-  paintPay();
-  dr.classList.add('on');veil.classList.add('on');
-  setTimeout(()=>$('#dClose').focus(),50);
-}
-function paintPay(){
-  const o=getO();if(!o)return;
-  const paid=paidOf(o),left=Math.max(0,(o.quote||0)-paid);
-  $('#dPaid').innerHTML='已收 <b class="num">'+money(paid)+'</b>'+(o.quote?'，尚欠 <b class="num">'+money(left)+'</b>':'（尚未報價）');
-  $('#dPlist').innerHTML=o.payments.map(p=>'<div><span>'+esc(p.date)+'</span><span>'+money(p.amt)+'</span></div>').join('');
-}
-function closeDrawer(){dr.classList.remove('on');veil.classList.remove('on');openId=null;if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
-veil.addEventListener('click',closeDrawer);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&openId)closeDrawer()});
-let savedT;
-function flash(){const s=$('#dSaved');if(!s)return;s.textContent='已儲存';clearTimeout(savedT);savedT=setTimeout(()=>{s.textContent=''},1500)}
-function changed(){save();renderStats();renderBoard();flash()}
-dr.addEventListener('input',e=>{
-  const f=e.target.dataset.f;if(!f)return;const o=getO();if(!o)return;
-  o[f]=f==='quote'?Math.max(0,Number(e.target.value)||0):e.target.value;
-  if(f==='quote')paintPay();
-  changed();
-});
-dr.addEventListener('click',e=>{
-  const o=getO();if(!o)return;
-  const t=e.target.closest('button');if(!t)return;
-  if(t.id==='dClose')return closeDrawer();
-  if(t.dataset.st){o.stage=t.dataset.st;tab=o.stage;$$('#dSeg button').forEach(b=>b.setAttribute('aria-pressed',b===t));changed();return}
-  if(t.dataset.rv){const k=t.dataset.rv;o.rev[k]=Math.max(0,o.rev[k]+Number(t.dataset.d));$('#rv-'+k).textContent=o.rev[k];changed();return}
-  if(t.id==='dPayBtn'){const a=Number($('#dPay').value);if(a>0){o.payments.push({amt:a,date:todayISO()});$('#dPay').value='';paintPay();changed()}return}
-  if(t.id==='dDel'){if(confirm('刪除「'+(o.name||o.id)+'」？刪掉就找不回來。')){state.orders=state.orders.filter(x=>x!==o);save();closeDrawer();renderAdmin()}}
-});
-
-route();
 })();
+
 </script>
 </body>
 </html>
