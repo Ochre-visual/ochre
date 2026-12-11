@@ -256,10 +256,11 @@ html.js .rv.in{opacity:1;transform:none}
 .lang button[aria-pressed=true]{color:var(--t1)}
 .lang button[aria-pressed=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:7px;height:2px;background:var(--acc)}
 .m-lang{display:none}
+.more,.more-panel{display:none}
 .row .pr .pc{display:block;font-size:13px;color:var(--t3);margin-top:2px}
 .row .pr .pc:empty{display:none}
 @media(max-width:899px){
-  .bar .lang{display:none}
+  .bar-r .lang{display:none}
   .m-lang{display:flex;justify-content:flex-start;margin:0 0 4px;gap:4px}
   .m-lang button{min-width:56px}
 }
@@ -278,7 +279,17 @@ html.js .rv.in{opacity:1;transform:none}
   .hero-r{order:2;position:relative;top:auto;left:auto;right:auto;bottom:auto;width:min(calc(100% - 32px),380px);margin:24px auto 0}
   .tones{margin-top:0}
   .links.m-links{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-  .brand-wrap{font-size:clamp(76px,24vw,120px)}
+  .brand-wrap{font-size:clamp(56px,18vw,96px)}
+  .bar{justify-content:flex-start;gap:0}
+  .nav{width:calc(100% - 56px)}
+  .more{display:flex;align-items:center;justify-content:center;width:56px;height:56px;color:var(--t2);flex:none}
+  .more[aria-expanded=true]{color:var(--acc)}
+  .more-panel{display:none;position:absolute;left:0;right:0;top:56px;padding:4px 16px 8px;background:rgba(14,14,15,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar.open{background:rgba(14,14,15,.97);border-bottom-color:var(--line)}
+  .bar.open .more-panel{display:block}
+  .more-panel .m-lang{margin:0 0 4px}
+  .links.m-links{margin:0;border-bottom:0}
+  .tone-name{flex-basis:100%;margin:4px 0 0;min-height:22px}
   .lead{font-size:16px;margin-top:28px}
   .spot{position:relative;inset:auto;aspect-ratio:15/28;width:100%;--r:75%;--py:50%;-webkit-mask-image:none;mask-image:none}
   .sec{padding-top:80px}
@@ -341,6 +352,8 @@ html.js .rv.in{opacity:1;transform:none}
         <a href="https://ochrevisual.gumroad.com/l/abyssal-core" target="_blank" rel="noopener" aria-label="Gumroad 數位包（新分頁）" title="數位包 Gumroad"><svg class="ico" aria-hidden="true"><use href="#i-gumroad"/></svg></a>
       </div>
     </div>
+    <button class="more" id="moreBtn" type="button" aria-expanded="false" aria-controls="morePanel" aria-label="語言與連結" data-ia="aria-label:more_aria"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+    <div class="more-panel" id="morePanel"><div class="lang m-lang" role="group" aria-label="Language"><button data-lang="zh" aria-pressed="true" lang="zh-Hant">中文</button><button data-lang="en" aria-pressed="false" lang="en">EN</button><button data-lang="ja" aria-pressed="false" lang="ja">日本語</button></div><nav class="links m-links" aria-label="外部連結" data-ia="aria-label:extlinks"><a href="https://x.com/Ochre_visual" target="_blank" rel="noopener" aria-label="X（新分頁）" title="X"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a><a href="https://www.pixiv.net/users/18448303" target="_blank" rel="noopener" aria-label="Pixiv（新分頁）" title="Pixiv"><svg class="ico" aria-hidden="true"><use href="#i-pixiv"/></svg><span>Pixiv</span></a><a href="https://ko-fi.com/ochre_visual" target="_blank" rel="noopener" aria-label="Ko-fi 贊助（新分頁）" title="贊助 Ko-fi"><svg class="ico" aria-hidden="true"><use href="#i-kofi"/></svg><span>Ko-fi</span></a><a href="https://ochrevisual.gumroad.com/l/abyssal-core" target="_blank" rel="noopener" aria-label="Gumroad 數位包（新分頁）" title="數位包 Gumroad"><svg class="ico" aria-hidden="true"><use href="#i-gumroad"/></svg><span>Gumroad</span></a></nav></div>
   </header>
 
   <main>
@@ -353,8 +366,6 @@ html.js .rv.in{opacity:1;transform:none}
       </div>
       <div class="hero wrap">
         <div class="hero-l">
-          <div class="lang m-lang" role="group" aria-label="Language"><button data-lang="zh" aria-pressed="true" lang="zh-Hant">中文</button><button data-lang="en" aria-pressed="false" lang="en">EN</button><button data-lang="ja" aria-pressed="false" lang="ja">日本語</button></div>
-          <nav class="links m-links" aria-label="外部連結" data-ia="aria-label:extlinks"><a href="https://x.com/Ochre_visual" target="_blank" rel="noopener" aria-label="X（新分頁）" title="X"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a><a href="https://www.pixiv.net/users/18448303" target="_blank" rel="noopener" aria-label="Pixiv（新分頁）" title="Pixiv"><svg class="ico" aria-hidden="true"><use href="#i-pixiv"/></svg><span>Pixiv</span></a><a href="https://ko-fi.com/ochre_visual" target="_blank" rel="noopener" aria-label="Ko-fi 贊助（新分頁）" title="贊助 Ko-fi"><svg class="ico" aria-hidden="true"><use href="#i-kofi"/></svg><span>Ko-fi</span></a><a href="https://ochrevisual.gumroad.com/l/abyssal-core" target="_blank" rel="noopener" aria-label="Gumroad 數位包（新分頁）" title="數位包 Gumroad"><svg class="ico" aria-hidden="true"><use href="#i-gumroad"/></svg><span>Gumroad</span></a></nav>
           <p class="eyebrow">Illustration &amp; Live2D Commission</p>
           <div class="brand-wrap" id="brandWrap">
             <h1 class="brand"><span class="og"><span class="oo">O</span>chre</span></h1>
@@ -544,7 +555,7 @@ en:{
  navlabel:`Page navigation`,extlinks:`External links`,spot_aria:`Abyssal Core full artwork: a long-haired, red-eyed character. Moving the cursor over it lights up that part.`,
  n_works:`Works`,n_price:`Pricing`,n_flow:`Process`,n_order:`Order`,
  lead:`<span class="nw">Original illustration</span> <span class="nw">and Live2D commissions</span> <span class="nw">in a dark,</span> <span class="nw">Japanese-inspired style.</span><br><span class="nw">Fully hand-drawn,</span> <span class="nw">no generative AI.</span>`,
- status_label:`Current availability: `,cta_order:`Order now`,cta_works:`View works`,tone_label:`Color tone`,
+ status_label:`Current availability: `,cta_order:`Order now`,cta_works:`View works`,tone_label:`Color tone`,more_aria:`Language and links`,
  works_p:`Details from "Abyssal Core". More work on Pixiv and X.`,
  alt_face:`Close-up of the face, with red eyes and facial markings`,alt_leg:`Organic texture and detail on the leg`,alt_refl:`Water surface with red threads`,
  cap_face:`Face`,cap_tex:`Texture`,cap_theme:`Theme`,
@@ -597,7 +608,7 @@ ja:{
  navlabel:`ページナビゲーション`,extlinks:`外部リンク`,spot_aria:`「Abyssal Core」の全体図：長髪で赤い目のキャラクター。カーソルを重ねると、その部分が明るくなります。`,
  n_works:`作品`,n_price:`料金`,n_flow:`流れ`,n_order:`ご依頼`,
  lead:`<span class="nw">ダークな世界観の</span><span class="nw">オリジナルイラストと</span> <span class="nw">Live2Dモデリングの</span><span class="nw">ご依頼を承ります。</span><br><span class="nw">すべて手描きで、</span><span class="nw">生成AIは使用しません。</span>`,
- status_label:`現在の受付状況：`,cta_order:`ご依頼はこちら`,cta_works:`作品を見る`,tone_label:`カラートーン`,
+ status_label:`現在の受付状況：`,cta_order:`ご依頼はこちら`,cta_works:`作品を見る`,tone_label:`カラートーン`,more_aria:`言語とリンク`,
  works_p:`「Abyssal Core」の一部です。<span class="nw">そのほかの作品は</span><span class="nw">PixivとXにあります。</span>`,
  alt_face:`顔のアップ。赤い目と顔の模様`,alt_leg:`脚の有機的な質感とディテール`,alt_refl:`水面と赤い糸`,
  cap_face:`顔`,cap_tex:`質感`,cap_theme:`テーマ`,
@@ -710,6 +721,13 @@ $$('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset
 const go=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 const bar=$('#bar');
+const moreBtn=$('#moreBtn');
+function setMore(o){bar.classList.toggle('open',o);moreBtn.setAttribute('aria-expanded',o?'true':'false')}
+moreBtn.addEventListener('click',e=>{e.stopPropagation();setMore(!bar.classList.contains('open'))});
+document.addEventListener('click',e=>{if(bar.classList.contains('open')&&!bar.contains(e.target))setMore(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('open')){setMore(false);moreBtn.focus()}});
+$$('.nav button').forEach(b=>b.addEventListener('click',()=>setMore(false)));
+addEventListener('scroll',()=>{if(bar.classList.contains('open'))setMore(false)},{passive:true});
 let ticking=false;
 function onScroll(){
   if(ticking)return;ticking=true;
