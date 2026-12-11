@@ -6,6 +6,14 @@
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <meta name="copyright" content="© Ochre. All rights reserved. No AI training, scraping or resale.">
+<meta name="theme-color" content="#0E0E0F">
+<meta name="description" content="日系暗黑風格的原創插畫與 Live2D 建模委託。全程手繪，不使用生成式 AI。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ochre — 插畫與 Live2D 委託">
+<meta property="og:description" content="日系暗黑風格的原創插畫與 Live2D 建模委託。全程手繪，不使用生成式 AI。">
+<meta property="og:url" content="https://ochre-visual.github.io/ochre/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230E0E0F%27/%3E%3Ctext x=%2732%27 y=%2748%27 font-size=%2744%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 fill=%27%23D9993F%27%3EO%3C/text%3E%3C/svg%3E">
 <title>Ochre — 插畫與 Live2D 委託</title>
 <style>
 :root{
@@ -164,7 +172,7 @@ html.js .rv.in{opacity:1;transform:none}
 .atop{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px;border-bottom:1px solid var(--line)}
 .atop .t{font-size:14px;letter-spacing:.08em;color:var(--t3)}
 .atop .r{display:flex;gap:8px;align-items:center}
-.abtn{height:44px;padding:0 16px;border-radius:6px;font-size:15px;font-weight:500;color:var(--t1);transition:background .15s}
+.abtn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border-radius:6px;font-size:15px;font-weight:500;color:var(--t1);text-decoration:none;white-space:nowrap;transition:background .15s}
 .abtn:hover{background:var(--bg2)}
 .abtn.p{background:var(--acc);color:var(--on-acc)}
 .abtn.p:hover{filter:brightness(1.1);background:var(--acc)}
@@ -185,7 +193,7 @@ html.js .rv.in{opacity:1;transform:none}
 .bhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .bhead h2{font-size:20px;font-weight:600}
 .tabs{display:none}
-.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;align-items:start;padding-bottom:96px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start;padding-bottom:96px}
 .col>h3{font-size:14px;font-weight:600;color:var(--t2);padding:12px 0;border-top:2px solid var(--t1);display:flex;justify-content:space-between}
 .col>h3 .n{font-weight:400;color:var(--t3);font-variant-numeric:tabular-nums}
 .card{display:block;width:100%;text-align:left;padding:16px 0;margin:0;border-bottom:1px solid var(--line);transition:background .15s,box-shadow .15s;border-radius:0}
@@ -199,6 +207,21 @@ html.js .rv.in{opacity:1;transform:none}
 .tag.bad{background:rgba(183,40,46,.1);color:var(--bad)}
 .tag.demo{background:var(--bg2);color:var(--t3)}
 .empty{font-size:14px;color:var(--t3);padding:16px 0}
+.hist{border-top:2px solid var(--t1);margin:0 0 96px}
+.hist summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;cursor:pointer;list-style:none;font-size:16px;font-weight:600}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary .hs{font-weight:400;font-size:14px;color:var(--t3);font-variant-numeric:tabular-nums}
+.hist summary::after{content:"展開";font-size:14px;font-weight:400;color:var(--acc);margin-left:auto;padding-left:16px}
+.hist[open] summary::after{content:"收合"}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 24px}
+.qbox{flex:1;max-width:320px;min-width:0;height:44px;margin:0 16px;padding:0 12px;border:1px solid var(--line2);border-radius:6px;background:transparent;color:var(--t1);font-size:15px}
+.qbox:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tag.ok{background:rgba(0,110,84,.12);color:var(--good)}
+.c-row{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:13px;color:var(--t3);font-variant-numeric:tabular-nums}
+.c-row b{font-weight:500;color:var(--t2);font-size:13px;overflow:visible;white-space:normal}
+.pbar{display:block;position:relative;height:4px;border-radius:2px;background:var(--line);margin:10px 0 2px}
+.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--acc)}
+.pbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--t1);text-decoration:none}
 .aside-note{font-size:13px;color:var(--t3);padding:0 0 48px}
 
 /* 抽屜 */
@@ -308,10 +331,14 @@ html.js .rv.in{opacity:1;transform:none}
   .two{grid-template-columns:1fr}
   .aside{position:static}
   .foot{margin-top:80px}
-  .atop{height:56px}
-  .atop .t{display:none}
+  .atop{height:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}
+  .atop .t{display:block;font-size:13px;line-height:28px}
+  .atop .r{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+  .atop .r .aside-note{grid-column:1/-1}
+  .atop .r .aside-note:empty{display:none}
+  .atop .abtn{padding:0 8px;font-size:14px}
   .ahero{grid-template-columns:1fr;gap:32px;padding:32px 0}
-  .tabs{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:8px;border-bottom:1px solid var(--line)}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:8px;border-bottom:1px solid var(--line)}
   .tabs button{height:48px;font-size:14px;color:var(--t3);position:relative}
   .tabs button[aria-selected=true]{color:var(--t1);font-weight:600}
   .tabs button[aria-selected=true]::after{content:"";position:absolute;left:12%;right:12%;bottom:-1px;height:2px;background:var(--acc)}
@@ -530,6 +557,7 @@ html.js .rv.in{opacity:1;transform:none}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const KEY='ochre_proto_v1';
 const STAGES=['詢問中','待收訂金','製作中','待收尾款','完成'];
+const ACTIVE=STAGES.filter(x=>x!=='完成');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 document.documentElement.classList.add('js');
